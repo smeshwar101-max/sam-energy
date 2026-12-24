@@ -1,0 +1,34 @@
+name: sam_energy
+description: حاسبة المنظومة الشمسية سام انرجي (SAM Calc)
+publish_to: 'none'
+version: 8.27.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+  flutter_secure_storage: ^9.2.4
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/sam_energy_logo.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/sam_energy_logo.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/sam_energy_logo.png
