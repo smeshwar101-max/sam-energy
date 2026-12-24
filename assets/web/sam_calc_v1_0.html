@@ -142,6 +142,128 @@
       flex: 1;
     }
 
+    /* SAM Calc web home: mixed light/dark identity, aligned with the mobile app */
+    .home-page {
+      min-height: 100vh;
+      background: #EEF3F5;
+      color: #132A31;
+    }
+
+    .home-hero {
+      min-height: 172px;
+      padding: 26px clamp(18px, 4vw, 42px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      color: #fff;
+      background: linear-gradient(115deg, #0A5155 0%, #073B43 55%, #082D38 100%);
+      box-shadow: 0 8px 24px rgba(7, 59, 67, .15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .home-hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+      left: -75px;
+      top: -120px;
+      box-shadow: 0 0 0 28px rgba(255,255,255,.025), 0 0 0 58px rgba(255,255,255,.02);
+      pointer-events: none;
+    }
+
+    .home-brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .home-brand-copy { text-align: right; }
+    .home-brand-title { font-size: clamp(25px, 3vw, 34px); line-height: 1.2; font-weight: 900; letter-spacing: .2px; }
+    .home-brand-subtitle { margin-top: 5px; font-size: clamp(14px, 1.8vw, 19px); color: rgba(255,255,255,.82); }
+
+    .home-brand-logo {
+      width: 96px;
+      height: 96px;
+      padding: 6px;
+      border-radius: 22px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid rgba(255,255,255,.65);
+      box-shadow: 0 8px 22px rgba(0,0,0,.14);
+      flex: 0 0 auto;
+    }
+
+    .home-actions { display: flex; gap: 10px; position: relative; z-index: 1; }
+    .home-action-btn {
+      width: 58px; height: 58px; border: 1px solid rgba(255,255,255,.08);
+      border-radius: 17px; background: rgba(255,255,255,.12); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 24px; cursor: pointer; transition: background .18s, transform .18s;
+    }
+    .home-action-btn:hover { background: rgba(255,255,255,.22); transform: translateY(-2px); }
+
+    .home-content { width: min(1240px, 100%); margin: 0 auto; padding: 28px clamp(16px, 3.7vw, 44px) 42px; }
+    .home-section-heading { display:flex; align-items:center; gap:10px; margin: 0 2px 18px; }
+    .home-section-mark { width:5px; height:26px; border-radius:8px; background:#F2B52B; }
+    .home-section-title { font-size:19px; font-weight:900; color:#17363C; }
+    .home-section-count { margin-inline-start:auto; color:#718187; font-size:11px; font-weight:800; letter-spacing:.7px; }
+
+    .home-service-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .home-service-card {
+      min-height: 265px; padding: 27px 20px 24px; border-radius: 28px;
+      background:#fff; border:1px solid #DCE5E8; box-shadow:0 7px 22px rgba(13,59,70,.075);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .home-service-card:hover { transform:translateY(-4px); border-color:#9BC6B8; box-shadow:0 13px 28px rgba(13,59,70,.12); }
+    .home-service-card:active { transform:scale(.985); }
+    .home-service-icon {
+      width:94px; height:94px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+      font-size:46px; margin-bottom:22px; flex:0 0 auto;
+    }
+    .home-service-title { font-size:clamp(17px,2vw,23px); font-weight:900; line-height:1.45; color:#172F35; margin-bottom:9px; }
+    .home-service-desc { max-width:330px; font-size:clamp(13px,1.45vw,17px); line-height:1.65; color:#78858A; }
+
+    @media (min-width: 900px) {
+      .home-service-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+      .home-service-card { min-height:275px; }
+    }
+    @media (min-width: 1280px) {
+      .home-service-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width: 560px) {
+      .home-hero { min-height:145px; padding:20px 16px; gap:10px; }
+      .home-brand { gap:10px; }
+      .home-brand-logo { width:76px; height:76px; border-radius:18px; }
+      .home-brand-title { font-size:24px; }
+      .home-brand-subtitle { font-size:14px; }
+      .home-action-btn { width:48px; height:48px; border-radius:14px; font-size:21px; }
+      .home-actions { gap:7px; }
+      .home-content { padding:20px 14px 30px; }
+      .home-service-grid { gap:13px; }
+      .home-service-card { min-height:230px; padding:20px 10px; border-radius:24px; }
+      .home-service-icon { width:78px; height:78px; font-size:39px; margin-bottom:17px; }
+      .home-service-title { font-size:17px; }
+      .home-service-desc { font-size:13px; }
+    }
+    @media (max-width: 360px) {
+      .home-brand-logo { width:64px; height:64px; }
+      .home-brand-title { font-size:21px; }
+      .home-brand-subtitle { font-size:12px; }
+      .home-action-btn { width:42px; height:42px; }
+      .home-service-card { min-height:215px; }
+      .home-service-title { font-size:15px; }
+      .home-service-desc { font-size:12px; }
+    }
+
     .grid-2col {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1250,67 +1372,74 @@
       const studiesCount = state.savedStudies.length;
       const tiles = [
         {
-          icon: "🏠",
-          bg: "rgba(13, 59, 70, 0.12)",
+          icon: "🏠", bg: "#E2E9EA",
           title: isEn ? "Home Solar" : "المنظومة المنزلية",
-          desc: isEn ? "Panels, inverter, batteries, cables" : "الألواح، الإنفرتر، البطاريات، والكابلات",
+          desc: isEn ? "Panels, inverter, batteries & cables" : "الألواح، الإنفرتر، البطاريات، والكابلات",
           target: "home_calc"
         },
         {
-          icon: "🏭",
-          bg: "rgba(20, 83, 99, 0.14)",
+          icon: "🏭", bg: "#E2E9EA",
           title: isEn ? "Factories & Workshops" : "المصانع والورش",
-          desc: isEn ? "Motor loads (HP), inverter, feeder cable" : "أحمال المحركات (HP)، الإنفرتر، وكابل التغذية",
+          desc: isEn ? "Motor loads (HP), inverter & feeder cables" : "أحمال المحركات (HP)، الإنفرتر، وكابل التغذية",
           target: "factory_calc"
         },
         {
-          icon: "💧",
-          bg: "rgba(46, 139, 87, 0.14)",
+          icon: "💧", bg: "#E5F1E9",
           title: isEn ? "Solar Water Pumps" : "الغطاسات ورفع المياه",
-          desc: isEn ? "Pump power, impellers, TDH, pipes" : "قدرة الغطاس، المراوح، TDH، والأنابيب",
+          desc: isEn ? "Pump power, TDH & pipes" : "قدرة الغطاس، المراوح، TDH، والأنابيب",
           target: "pump_calc"
         },
         {
-          icon: "🏪",
-          bg: "rgba(180, 123, 0, 0.14)",
+          icon: "🏪", bg: "#F3EEDC",
           title: isEn ? "Stores & Invoice" : "متاجر المنظومات والفاتورة",
-          desc: isEn ? "Stores, sections, cart & purchase invoice" : "المتاجر، الأقسام، السلة، وفاتورة الشراء",
+          desc: isEn ? "Stores, products, cart & purchase invoice" : "المتاجر، الأقسام، السلة، وفاتورة الشراء",
           target: "stores"
         },
         {
-          icon: "🕒",
-          bg: "rgba(31, 78, 95, 0.14)",
+          icon: "📖", bg: "#E5F0EA",
+          title: isEn ? "Guide & Wiring" : "تعليمات وإرشادات",
+          desc: isEn ? "System components, DoD & wiring guide" : "مكونات المنظومة، عمق التفريغ، والتوصيلات",
+          target: "instructions"
+        },
+        {
+          icon: "🕒", bg: "#E2E9EA",
           title: isEn ? "Saved Studies" : "سجل الدراسات",
           desc: isEn ? `Saved studies: ${studiesCount}` : `عدد الدراسات المحفوظة: ${studiesCount}`,
           target: "studies"
-        },
-        {
-          icon: "📖",
-          bg: "rgba(37, 109, 73, 0.14)",
-          title: isEn ? "Guide & Wiring" : "تعليمات وإرشادات",
-          desc: isEn ? "System parts, DoD, wiring guide" : "مكونات المنظومة، عمق التفريغ، والتوصيلات",
-          target: "instructions"
         }
       ];
 
       return `
-        ${renderTopBar({
-          title: "SAM Calc",
-          subtitle: getGreetingText(),
-          showBack: false,
-          showSettings: true,
-          showLogin: true
-        })}
-        <main class="content-area">
-          <div class="grid-2col">
-            ${tiles.map((t) => `
-              <div class="feature-card" onclick="navigate('${t.target}')">
-                <div class="feature-icon-circle" style="background:${t.bg};">${t.icon}</div>
-                <div class="feature-title">${escapeHtml(t.title)}</div>
-                <div class="feature-desc">${escapeHtml(t.desc)}</div>
+        <main class="home-page">
+          <header class="home-hero">
+            <div class="home-brand">
+              <img src="${SAM_LOGO_SRC}" alt="SAM Energy" class="home-brand-logo" />
+              <div class="home-brand-copy">
+                <div class="home-brand-title">SAM Calc</div>
+                <div class="home-brand-subtitle">${isEn ? "Solar Energy Calculator" : `مرحباً ${escapeHtml(getGreetingName())}`}</div>
               </div>
-            `).join("")}
-          </div>
+            </div>
+            <div class="home-actions">
+              <button type="button" class="home-action-btn" title="${isEn ? "Account" : "الحساب"}" aria-label="${isEn ? "Account" : "الحساب"}" onclick="navigate('login')">👤</button>
+              <button type="button" class="home-action-btn" title="${isEn ? "Settings" : "الإعدادات"}" aria-label="${isEn ? "Settings" : "الإعدادات"}" onclick="navigate('settings')">⚙</button>
+            </div>
+          </header>
+          <section class="home-content">
+            <div class="home-section-heading">
+              <span class="home-section-mark"></span>
+              <div class="home-section-title">${isEn ? "Calculation Services" : "خدمات وحاسبات الطاقة"}</div>
+              <span class="home-section-count">${isEn ? "6 SERVICES" : "٦ خدمات"}</span>
+            </div>
+            <div class="home-service-grid">
+              ${tiles.map((t) => `
+                <button type="button" class="home-service-card" onclick="navigate('${t.target}')">
+                  <span class="home-service-icon" style="background:${t.bg};">${t.icon}</span>
+                  <span class="home-service-title">${escapeHtml(t.title)}</span>
+                  <span class="home-service-desc">${escapeHtml(t.desc)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
         </main>
       `;
     }
